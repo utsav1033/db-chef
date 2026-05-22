@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "db-chef"
+version = "0.1.0"
+description = "Ingest PDFs, DOCX, and text files into a searchable SQLite database"
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.0",
+    "pypdf>=4.0",
+    "python-docx>=1.0",
+    "rich>=13.0",
+    "watchdog>=4.0",
+]
+
+[project.scripts]
+db-chef = "db_chef.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
